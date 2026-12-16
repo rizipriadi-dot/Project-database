@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website pembelajaran dasar database untuk pelajar.">
+  <title>Belajar Database | Rizhi Priadi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Belajar Database - Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-logo" viewBox="0 0 48 48" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 5.5 39 13v22L24 42.5 9 35V13L24 5.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <ellipse cx="24" cy="16" rx="9" ry="4" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M15 16v8c0 2.2 4 4 9 4s9-1.8 9-4v-8M15 24v8c0 2.2 4 4 9 4s9-1.8 9-4v-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Belajar Database
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#materi">Materi</a>
+        <a href="#tentang">Tentang</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-content">
+        <p class="eyebrow">DASAR-DASAR TEKNOLOGI INFORMASI</p>
+        <h1>Kenali Database,<br><span>Kelola Data Lebih Mudah.</span></h1>
+        <p class="hero-description">
+          Pelajari konsep database dari dasar, mulai dari pengertian, komponen,
+          DBMS, hingga perintah SQL sederhana.
+        </p>
+        <a class="button button-primary" href="#materi">Mulai Belajar <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section container" id="materi">
+      <div class="section-heading">
+        <p class="eyebrow">PUSAT PEMBELAJARAN</p>
+        <h2>Materi Database</h2>
+        <p>Pilih materi yang ingin kamu pelajari. Gunakan kolom pencarian untuk menemukannya lebih cepat.</p>
+      </div>
+
+      <label class="search-box" for="searchInput">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="searchInput" placeholder="Cari materi database..." autocomplete="off">
+      </label>
+
+      <div class="topic-grid" id="topicGrid">
+        <article class="topic-card" data-title="Pengertian Database">
+          <div class="topic-icon">01</div>
+          <h3>Pengertian Database</h3>
+          <p>Mengenal apa itu database dan bagaimana data disimpan secara terstruktur.</p>
+          <button class="text-button" data-topic="pengertian">Pelajari materi →</button>
+        </article>
+        <article class="topic-card" data-title="Fungsi dan Manfaat Database">
+          <div class="topic-icon">02</div>
+          <h3>Fungsi dan Manfaat</h3>
+          <p>Memahami kegunaan database dalam menyimpan, mencari, dan mengelola data.</p>
+          <button class="text-button" data-topic="fungsi">Pelajari materi →</button>
+        </article>
+        <article class="topic-card" data-title="Jenis-Jenis Database">
+          <div class="topic-icon">03</div>
+          <h3>Jenis-Jenis Database</h3>
+          <p>Mengenal database relasional, NoSQL, hierarkis, dan jaringan.</p>
+          <button class="text-button" data-topic="jenis">Pelajari materi →</button>
+        </article>
+        <article class="topic-card" data-title="DBMS Database Management System">
+          <div class="topic-icon">04</div>
+          <h3>DBMS</h3>
+          <p>Mengenal perangkat lunak untuk membuat dan mengelola database.</p>
+          <button class="text-button" data-topic="dbms">Pelajari materi →</button>
+        </article>
+        <article class="topic-card" data-title="Tabel Field Record Primary Key">
+          <div class="topic-icon">05</div>
+          <h3>Komponen Database</h3>
+          <p>Memahami tabel, field, record, dan primary key beserta contohnya.</p>
+          <button class="text-button" data-topic="komponen">Pelajari materi →</button>
+        </article>
+        <article class="topic-card" data-title="SQL Dasar">
+          <div class="topic-icon">06</div>
+          <h3>SQL Dasar</h3>
+          <p>Mempelajari perintah dasar SQL untuk mengolah data.</p>
+          <button class="text-button" data-topic="sql">Pelajari materi →</button>
+        </article>
+        <article class="topic-card" data-title="Relasi Antar Tabel">
+          <div class="topic-icon">07</div>
+          <h3>Relasi Antar Tabel</h3>
+          <p>Mengenal hubungan antartabel dalam database relasional.</p>
+          <button class="text-button" data-topic="relasi">Pelajari materi →</button>
+        </article>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>Materi tidak ditemukan. Coba kata kunci lain.</p>
+    </section>
+
+    <section class="detail-section" id="detailSection" hidden>
+      <div class="container detail-container">
+        <button class="back-button" id="backButton">← Kembali ke daftar materi</button>
+        <p class="eyebrow">MATERI PEMBELAJARAN</p>
+        <h2 id="detailTitle"></h2>
+        <div class="detail-content" id="detailContent"></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="tentang">
+      <div class="container about-card">
+        <div>
+          <p class="eyebrow">TENTANG WEBSITE</p>
+          <h2>Belajar Database</h2>
+          <p>Website edukasi sederhana untuk membantu pelajar memahami dasar-dasar database dengan materi yang ringkas dan mudah dipelajari.</p>
+        </div>
+        <div class="creator">
+          <span class="creator-label">Dibuat oleh</span>
+          <strong>Rizhi Priadi</strong>
+          <span>XI RPL 2 | SMK MUHAMMADIYAH 2 PKU</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span>© <span id="year"></span> Belajar Database</span>
+      <span>Dibuat oleh Rizhi Priadi</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
